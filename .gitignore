@@ -4,3 +4,6 @@
 *.exe*
 *.pdb*
 */*/x64
+*.hi
+*.o
+input.txt
