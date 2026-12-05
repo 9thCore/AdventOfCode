@@ -1,4 +1,4 @@
-module Microwave (Button (Identity, Append, Multiply, Divide, Replace, Octal, Backspace), apply, asButton) where
+module Microwave (Button (Identity, Append, Multiply, Divide, Replace, Octal, Backspace), apply, applyl, asButton) where
 
 import Data.Char
 
@@ -13,14 +13,23 @@ asButton "[oct]" = Octal
 asButton "[bksp]" = Backspace
 asButton _ = Identity
 
+applyl :: Int -> Button -> Int
+applyl x btn = apply btn x
+
 apply :: Button -> Int -> Int
-apply Identity x = x
-apply (Append v) x = x * 10 + v
-apply (Multiply v) x = x * v
-apply (Divide v) x = x `div` v
-apply (Replace a b) x = replace a b x
-apply Octal x = octal x
-apply Backspace x = x `div` 10
+apply btn x = chooseValue x (apply' btn x)
+    where
+        apply' :: Button -> Int -> Int
+        apply' Identity x = x
+        apply' (Append v) x = x * 10 + v
+        apply' (Multiply v) x = x * v
+        apply' (Divide v) x = x `div` v
+        apply' (Replace a b) x = replace a b x
+        apply' Octal x = octal x
+        apply' Backspace x = x `div` 10
+
+        chooseValue :: Int -> Int -> Int
+        chooseValue x rx = if rx <= 9999 then rx else x
 
 octal :: Int -> Int
 octal 0 = 0
