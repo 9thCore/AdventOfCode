@@ -1,0 +1,14 @@
+cabal-version:      3.0
+name:               day9
+version:            1.0.0.0
+build-type:         Simple
+
+common warnings
+    ghc-options: -Wall
+
+executable day9
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base ^>=4.20.2.0
+    other-modules:    Board, Part1
+    default-language: GHC2024

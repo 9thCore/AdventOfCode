@@ -7,3 +7,4 @@
 *.hi
 *.o
 input.txt
+dist-newstyle
