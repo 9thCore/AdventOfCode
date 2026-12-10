@@ -1,4 +1,4 @@
-module Util where
+module StringUtil where
 
 break'spaces :: Int -> String -> (String, String)
 break'spaces n = break'N ((take n) . repeat $ (==) ' ')
@@ -11,7 +11,7 @@ matchSubstring text sub
     | True = let (_:rest) = text in matchSubstring rest sub
 
 break'N :: [(a -> Bool)] -> [a] -> ([a], [a])
-break'N' [] _ = error "no"
+break'N [] _ = error "no"
 break'N (f:fs) l = let (x, y) = break' f l in (x, break'N' fs y)
     where
         break'N' :: [(a -> Bool)] -> [a] -> [a]
@@ -19,7 +19,12 @@ break'N (f:fs) l = let (x, y) = break' f l in (x, break'N' fs y)
         break'N' (f:fs) l = break'N' fs (snd $ break' f l)
 
 break' :: (a -> Bool) -> [a] -> ([a], [a])
-break' f l = let (a, (_:b)) = break f l in (a, b)
+break' f l = let (a, b) = break f l in (a, drop 1 b)
+
+break'' :: Eq a => (a -> Bool) -> [a] -> [[a]]
+break'' f = go
+    where
+        go l' = let (x, rest) = break' f l' in if rest == [] then [x] else x:go rest
 
 prefix :: (Eq a) => [a] -> [a] -> Bool
 prefix [] [] = True
