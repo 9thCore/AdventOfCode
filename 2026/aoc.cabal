@@ -6,3 +6,10 @@ build-type:         Simple
 common warnings
     ghc-options: -Wall
 
+executable day10
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base ^>=4.20.2.0, containers
+    other-modules:    Maze Grid StringUtil FunctionUtil
+    hs-source-dirs:   . day10
+    default-language: GHC2024
